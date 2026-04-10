@@ -1,0 +1,56 @@
+<link rel="stylesheet" href="styles.css">
+
+<div class="container">
+  <h2>Panel Admin</h2>
+
+  <input id="nombre" placeholder="Producto">
+  <input id="precio" placeholder="Precio">
+
+  <button onclick="agregarProducto()">Agregar</button>
+
+  <h3>Lista de productos</h3>
+  <div id="lista"></div>
+</div>
+
+<script>
+function cargar() {
+  fetch('http://localhost:3001/api/productos')
+  .then(res => res.json())
+  .then(data => {
+    let html = '';
+    data.forEach(p => {
+      html += `
+      <p>
+        ${p.nombre} - S/. ${p.precio}
+        <button onclick="eliminar(${p.id})">❌</button>
+      </p>`;
+    });
+    lista.innerHTML = html;
+  });
+}
+
+function agregarProducto() {
+  fetch('http://localhost:3000/api/productos', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      nombre: nombre.value,
+      precio: precio.value
+    })
+  })
+  .then(() => {
+    nombre.value = '';
+    precio.value = '';
+    cargar();
+  });
+}
+
+function eliminar(id) {
+  fetch('http://localhost:3000/api/productos/' + id, {
+    method: 'DELETE'
+  })
+  .then(() => cargar());
+}
+
+cargar();
+</script>

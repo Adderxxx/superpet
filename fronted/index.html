@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>SuperPet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="nav">
+  <h2>🐾 SuperPet</h2>
+  <div>
+    <span onclick="toggleCarrito()">🛒</span>
+    <span onclick="logout()">🚪</span>
+  </div>
+</div>
+
+<h2>Tienda de Mascotas</h2>
+
+<div id="productos"></div>
+
+<!-- CARRITO -->
+<div id="carritoPanel">
+  <h3>Carrito</h3>
+  <div id="carritoItems"></div>
+  <h4 id="total"></h4>
+</div>
+
+<script>
+if(!localStorage.getItem("token")){
+  window.location.href = "login.html";
+}
+
+// PRODUCTOS CON IMAGEN LOCAL
+const productos = [
+  {nombre: "Croquetas Perro", precio: 80, img: "img/perro.png"},
+  {nombre: "Juguete Mascota", precio: 25, img: "img/juguete.png"},
+  {nombre: "Comida Gato", precio: 60, img: "img/gato.png"}
+];
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+// RENDER PRODUCTOS
+let html = '';
+productos.forEach(p => {
+  html += `
+  <div class="producto">
+    <img src="${p.img}">
+    <h3>${p.nombre}</h3>
+    <p>S/. ${p.precio}</p>
+    <button onclick="agregar('${p.nombre}', ${p.precio})">
+      Agregar
+    </button>
+  </div>`;
+});
+document.getElementById('productos').innerHTML = html;
+
+// CARRITO
+function agregar(nombre, precio){
+  carrito.push({nombre, precio});
+  localStorage.setItem("carrito", JSON.stringify(carrito));
+  renderCarrito();
+}
+
+function renderCarrito(){
+  let html = '';
+  let total = 0;
+
+  carrito.forEach((p,i)=>{
+    html += `<p>${p.nombre} - S/. ${p.precio}</p>`;
+    total += p.precio;
+  });
+
+  carritoItems.innerHTML = html;
+  total.innerText = "Total: S/. " + total;
+}
+
+function toggleCarrito(){
+  carritoPanel.classList.toggle("active");
+}
+
+function logout(){
+  localStorage.removeItem("token");
+  window.location.href = "login.html";
+}
+
+renderCarrito();
+</script>
+
+</body>
+</html>

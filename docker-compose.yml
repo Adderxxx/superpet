@@ -1,0 +1,26 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: superpet_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: superpet
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    container_name: superpet_backend
+    restart: always
+    ports:
+      - "3001:3000"
+    depends_on:
+      - mysql
+    volumes:
+      - ./backend:/app   # 🔥 ESTO SOLUCIONA TU PROBLEMA
+
+volumes:
+  mysql_data:

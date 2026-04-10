@@ -1,0 +1,85 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #2f2f2f;
+}
+
+/* NAVBAR */
+.nav {
+  background: #1c1c1c;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.nav span {
+  cursor: pointer;
+  margin-left: 15px;
+}
+
+/* TITULO */
+h2 {
+  text-align: center;
+  color: white;
+}
+
+/* PRODUCTOS */
+#productos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* TARJETAS */
+.producto {
+  background: white;
+  margin: 15px;
+  padding: 15px;
+  width: 230px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  transition: 0.3s;
+}
+
+.producto:hover {
+  transform: translateY(-8px);
+}
+
+.producto img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* BOTONES */
+button {
+  padding: 10px;
+  background: #4CAF50;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2e7d32;
+}
+
+/* CARRITO */
+#carritoPanel {
+  position: fixed;
+  right: -320px;
+  top: 0;
+  width: 300px;
+  height: 100%;
+  background: white;
+  box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+  padding: 20px;
+  transition: 0.4s;
+}
+
+#carritoPanel.active {
+  right: 0;
+}
